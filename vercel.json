@@ -5,5 +5,16 @@
       "memory": 1024,
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/urltopdf", "destination": "/api/urltopdf" },
+    { "source": "/upload", "destination": "/api/upload" }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "methods": ["POST"],
+      "dest": "/api/urltopdf"
+    }
+  ]
 }
