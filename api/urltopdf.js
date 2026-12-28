@@ -1,7 +1,6 @@
 const { getBrowser } = require("../lib/browser");
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const path = require("path");
-const crypto = require("crypto");
 
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
@@ -170,7 +169,7 @@ module.exports = async function handler(req, res) {
     }
 
     // --- Upload to R2 ---
-    const key = `pdfs/${crypto.randomUUID()}-${filename.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const key = `khanpdfs/${Date.now()}-${filename.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
     await s3.send(new PutObjectCommand({
       Bucket: process.env.R2_BUCKET_NAME,

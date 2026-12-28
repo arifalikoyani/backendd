@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const urlToPdfHandler = require("./urltopdf");
 const { mountUpload } = require("./upload");
+const { mountCleanup } = require("./cleanup");
 
 const app = express();
 
@@ -19,6 +20,9 @@ app.all("/urltopdf", urlToPdfHandler);
 
 // Upload PDF to R2
 mountUpload(app);
+
+// Cleanup expired PDFs in R2 (khanpdfs/)
+mountCleanup(app);
 
 const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== "production") {

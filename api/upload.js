@@ -1,7 +1,6 @@
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const multer = require("multer");
 const path = require("path");
-const crypto = require("crypto");
 
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
@@ -25,13 +24,6 @@ const upload = multer({
   },
 });
 
-function sanitizeFilename(name) {
-  if (!name || typeof name !== "string") return null;
-  let clean = name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  if (!clean.toLowerCase().endsWith(".pdf")) clean += ".pdf";
-  return clean;
-}
-
 async function handleUpload(req, res) {
   try {
     if (!req.file) {
@@ -41,9 +33,9 @@ async function handleUpload(req, res) {
       });
     }
 
-    const folder = req.body.folder ? req.body.folder.replace(/[^a-zA-Z0-9_-]/g, "") : "";
-    const filename = sanitizeFilename(req.body.name) || sanitizeFilename(req.file.originalname) || `${crypto.randomUUID()}.pdf`;
-    const key = folder ? `${folder}/${filename}` : filename;
+    const folder = "khanpdfs";
+    const filename = `${Date.now()}-www.khanpdf.com.pdf`;
+    const key = `${folder}/${filename}`;
 
     await s3.send(new PutObjectCommand({
       Bucket: process.env.R2_BUCKET_NAME,
