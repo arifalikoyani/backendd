@@ -1,0 +1,23 @@
+name: Cleanup Expired PDFs
+
+on:
+  schedule:
+    # Runs every 2 hours (UTC)
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /api/cleanup
+        env:
+          CLEANUP_SECRET: ${{ secrets.CLEANUP_SECRET }}
+        run: |
+          if [ -z "$CLEANUP_SECRET" ]; then
+            echo "CLEANUP_SECRET is not set in GitHub repository secrets."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            "https://backendd-sepia.vercel.app/api/cleanup" \
+            -H "Authorization: Bearer ${CLEANUP_SECRET}"
